@@ -40,3 +40,12 @@ function update_matches(?int $userId = null): int {
 
     return $stmt->rowCount();
 }
+
+// returns the minimum of shared movies, 3 if the setting is missing
+function get_min_shared_movies(): int {
+    $stmt = db()->prepare("SELECT value FROM settings WHERE name = 'min_shared_movies'");
+    $stmt->execute();
+    $value = $stmt->fetchColumn();
+
+    return $value === false ? 3 : max(1, (int) $value);
+}
