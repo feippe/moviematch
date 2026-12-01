@@ -1,0 +1,6 @@
+# the browser checks for a new version of the files every time
+<IfModule mod_headers.c>
+    <FilesMatch "\.(js|css|html)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>

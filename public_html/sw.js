@@ -2,7 +2,7 @@
 // if you change this file, the browser installs the new version by itself.
 
 // change the number when you want to throw away all the saved files
-const CACHE_NAME = "moviematch-v1";
+const CACHE_NAME = "moviematch-v2";
 
 // files we save when the service worker is installed
 const FILES_TO_SAVE = [
@@ -85,10 +85,15 @@ self.addEventListener("fetch", function (event) {
         return;
     }
 
-    // css, js and icons: show the saved file now, and update it in the background
+    // css and js: ask the internet first, so a new deploy shows right away.
+    // the saved file is used only when there is no internet
+    if (url.pathname.startsWith("/css/") || url.pathname.startsWith("/js/")) {
+        event.respondWith(getFreshFile(request));
+        return;
+    }
+
+    // icons and manifest almost never change: show the saved file now, update it in the background
     if (
-        url.pathname.startsWith("/css/") ||
-        url.pathname.startsWith("/js/") ||
         url.pathname.startsWith("/pwa-icons/") ||
         url.pathname === "/manifest.webmanifest"
     ) {
@@ -117,6 +122,24 @@ async function getPage(request) {
         }
 
         return caches.match("/offline.html");
+    }
+}
+
+async function getFreshFile(request) {
+    try {
+        const response = await fetch(request);
+
+        if (response.ok) {
+            const cache = await caches.open(CACHE_NAME);
+            cache.put(request, response.clone());
+        }
+
+        return response;
+
+    } catch (error) {
+        // no internet: use the saved file
+        const saved = await caches.match(request);
+        return saved || Response.error();
     }
 }
 
