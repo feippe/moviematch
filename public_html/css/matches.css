@@ -35,3 +35,30 @@
     grid-column: 1 / -1;
     margin-top: 10px;
 }
+
+@media (max-width: 480px) {
+    .match-card {
+        grid-template-columns: 70px minmax(0, 1fr);
+        column-gap: 12px;
+        padding: 12px;
+    }
+
+    .match-card img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .match-card h3 {
+        font-size: 17px;
+        overflow-wrap: anywhere;
+    }
+
+    .match-card p {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .match-card button {
+        width: 100%;
+    }
+}

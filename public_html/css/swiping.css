@@ -52,7 +52,7 @@
 
 .movie-card {
     background: var(--card);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid  var(--border);
     border-radius: 18px;
     padding: 22px;
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
@@ -145,7 +145,7 @@
 }
 
 .like-button {
-    background: #e63e7b;
+    background: var(--accent-hover);
 }
 
 .like-button:hover:not(:disabled) {
