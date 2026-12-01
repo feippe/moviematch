@@ -74,12 +74,13 @@
 
 .movie-poster {
     display: block;
-    width: 100%;
+    width: auto;
+    max-width: 100%;
+    height: auto;
     max-height: 440px;
+    margin: 0 auto 22px;
     object-fit: contain;
     border-radius: 12px;
-    background: #0b1020;
-    margin-bottom: 22px;
     pointer-events: none;
 }
 

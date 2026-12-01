@@ -67,7 +67,7 @@ async function loadMovie() {
             currentMovie.overview || "No description available.";
 
         movieDate.textContent = currentMovie.release_date
-            ? "Release date: " + currentMovie.release_date
+            ? "Released in " + currentMovie.release_date.slice(0, 4)
             : "Release date unavailable";
 
         if (currentMovie.poster_url) {
