@@ -343,7 +343,7 @@ retryButton.addEventListener("click", function () {
 });
 
 // Logout
-logoutLink.addEventListener("click", async function (event) {
+if (logoutLink) logoutLink.addEventListener("click", async function (event) {
 
     event.preventDefault();
 
