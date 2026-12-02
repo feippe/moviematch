@@ -75,9 +75,14 @@ function displayMatches(matches) {
     matchesList.innerHTML = "";
 
     if (!matches || matches.length === 0) {
-        matchesList.innerHTML = "<p>You don't have any matches yet.</p>";
-        return;
-    }
+    matchesList.innerHTML = `
+        <div class="empty-matches">
+            <h3>No matches yet</h3>
+            <p>Keep swiping movies and your matches will appear here.</p>
+        </div>
+    `;
+    return;
+}
 
     matches.forEach(function(match) {
         const card = document.createElement("div");

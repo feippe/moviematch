@@ -146,11 +146,11 @@
 }
 
 .like-button {
-    background: var(--accent-hover);
+    background: var(--button);
 }
 
 .like-button:hover:not(:disabled) {
-    background: #c92765;
+    background: var(--button-hover);
 }
 
 .swipe-actions button span {

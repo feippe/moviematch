@@ -14,7 +14,7 @@ body.has-app-nav {
     right: 0;
     z-index: 50;
     background-color: var(--card);
-    border-bottom: 1px solid rgba(100, 116, 139, 0.4);
+    border-bottom: 1px solid var(--border);
 }
 
 .app-header-inner {
@@ -70,7 +70,7 @@ body.has-app-nav {
     right: 0;
     z-index: 50;
     background-color: var(--card);
-    border-top: 1px solid rgba(100, 116, 139, 0.4);
+    border-top: 1px solid var(--border);
     padding-bottom: env(safe-area-inset-bottom);
 }
 
@@ -104,4 +104,23 @@ body.has-app-nav {
 
 .app-tab[aria-current="page"] {
     color: var(--accent);
+}
+
+.app-admin-link,
+.app-logout,
+.app-tab {
+    transition: color 0.2s ease;
+}
+
+.app-admin-link:hover,
+.app-logout:hover,
+.app-tab:hover {
+    color: var(--accent);
+}
+
+.app-admin-link:focus-visible,
+.app-logout:focus-visible,
+.app-tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }

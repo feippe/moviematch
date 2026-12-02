@@ -137,6 +137,7 @@ select {
     background-color: #ffffff;
     color: #222;
     font-size: 16px;
+    transition: border-color 0.2s ease, outline 0.2s ease;
 }
 
 input:focus,
@@ -162,10 +163,16 @@ button {
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
 button:hover {
     background-color: var(--button-hover);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 button:disabled {
@@ -176,10 +183,16 @@ button:disabled {
 a {
     color: var(--accent);
     text-decoration: none;
+    transition: color 0.2s ease;
 }
 
 a:hover {
     text-decoration: underline;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 .auth-link {
