@@ -83,13 +83,21 @@ function is_https(): bool {
         || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
 }
 
+// how long the login lasts: 14 days, in seconds
+const SESSION_LIFETIME = 1209600;
+
 // Starts the PHP session with safe cookie settings.
 function start_session(): void {
     if (session_status() === PHP_SESSION_ACTIVE) {
         return;
     }
+
+    // the server keeps the session data for 14 days too
+    ini_set('session.gc_maxlifetime', (string) SESSION_LIFETIME);
+
+    // the cookie stays in the phone for 14 days (before, it was deleted when the app closed)
     session_set_cookie_params([
-        'lifetime' => 0,
+        'lifetime' => SESSION_LIFETIME,
         'path'     => '/',
         'secure'   => is_https(),
         'httponly' => true,
