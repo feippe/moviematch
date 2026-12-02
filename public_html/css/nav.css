@@ -1,0 +1,107 @@
+/* MovieMatch shared menu (header on top, tab bar at the bottom) */
+
+body.has-app-nav {
+    padding-top: 76px;
+    padding-bottom: 92px;
+}
+
+/* Header */
+
+.app-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background-color: var(--card);
+    border-bottom: 1px solid rgba(100, 116, 139, 0.4);
+}
+
+.app-header-inner {
+    max-width: 550px;
+    height: 56px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.app-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--accent);
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.app-logo img {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+}
+
+.app-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.app-admin-link {
+    color: var(--muted);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.app-logout {
+    color: var(--accent);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+/* Tab bar */
+
+.app-tabbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background-color: var(--card);
+    border-top: 1px solid rgba(100, 116, 139, 0.4);
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.app-tabbar-inner {
+    max-width: 550px;
+    margin: 0 auto;
+    display: flex;
+}
+
+.app-tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 4px 8px;
+    color: var(--muted);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.app-tab svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.app-tab[aria-current="page"] {
+    color: var(--accent);
+}

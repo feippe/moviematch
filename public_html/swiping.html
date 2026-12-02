@@ -8,9 +8,11 @@
     <title>Discover Movies | MovieMatch</title>
 
     <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/nav.css">
     <link rel="stylesheet" href="css/swiping.css">
 
     <script src="js/swiping.js" defer></script>
+    <script src="js/nav.js" defer></script>
 
     <!-- app install (PWA) -->
     <link rel="manifest" href="/manifest.webmanifest">
@@ -31,15 +33,7 @@
 
     <main class="swipe-container">
 
-        <nav class="navigation" aria-label="Main navigation">
-            <a href="app.html">Dashboard</a>
-            <a href="swiping.html" aria-current="page">Discover</a>
-            <a href="matches.html">Matches</a>
-            <a href="profile.html">Profile</a>
-        </nav>
-
         <header class="swipe-header">
-            <h1>MovieMatch</h1>
 
             <h2>Discover Movies</h2>
 
@@ -91,8 +85,6 @@
             <button type="button" id="retryButton" class="retry-button" hidden>
                 Try Again
             </button>
-
-            <a href="#" id="logoutLink">Log out</a>
 
         </div>
 
