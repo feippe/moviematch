@@ -28,10 +28,19 @@ body.has-app-nav {
 }
 
 .app-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     color: var(--accent);
     font-size: 20px;
     font-weight: bold;
     text-decoration: none;
+}
+
+.app-logo img {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
 }
 
 .app-header-actions {

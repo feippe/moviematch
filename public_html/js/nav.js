@@ -36,7 +36,10 @@
 
         header.innerHTML =
             '<div class="app-header-inner">' +
-                '<a class="app-logo" href="app.html">MovieMatch</a>' +
+                '<a class="app-logo" href="app.html">' +
+                    '<img src="/pwa-icons/icon-192.png" width="34" height="34" alt="">' +
+                    '<span>MovieMatch</span>' +
+                '</a>' +
                 '<div class="app-header-actions">' +
                     '<a class="app-admin-link" href="admin.html" hidden>Admin</a>' +
                     '<a class="app-logout" href="#">Log out</a>' +
