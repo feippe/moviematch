@@ -28,7 +28,24 @@ Not in this release: private chat, group mode, age filter.
 - Database: MySQL / MariaDB
 - Movie data: TMDB API
 
+## Project structure
 
+```
+moviematch/
+|-- bin/           command line scripts (movie import)
+|-- config/        config.sample.php (copy it to config.php)
+|-- database/      schema.sql, numbered migrations, sample-movies.sql, demo-data.sql
+|-- docs/          documentation (API contract, screen template)
+|-- public_html/   everything the browser can open
+|   |-- api/       the JSON API (one file per action)
+|   |-- css/ js/   styles and scripts
+|   |-- pwa-icons/ app icons for the PWA (see the note below)
+|   `-- uploads/   profile photos (not saved in git)
+`-- src/           PHP logic (outside the web root, nobody can open it)
+```
+
+The icons folder is called `pwa-icons` and not `icons` because XAMPP already has
+its own `/icons/` address (C:\xampp\apache\icons) and it hides our folder.
 
 ## Requirements
 
@@ -93,6 +110,12 @@ Choose one:
   C:\xampp\php\php.exe bin\import-movies.php 5
   ```
 
+Optional: after the movies are loaded, run `database/demo-data.sql` to get demo
+accounts (`demo`, `ana`, `carla`, `dan`, `eva` and `fran` at `feippe.com`, and
+`gina@other.edu`) with profiles, swipes and ready-made matches. The demo password
+is in the team worksheet. Use it only for testing and demos, and delete the demo
+accounts from a real production database when the demo is over.
+
 ### 5. Photos folder
 
 Profile photos are saved in `public_html/uploads/photos/`. The folder comes
@@ -115,6 +138,7 @@ SMTP data of a mail provider.
 ## Test accounts
 
 You can sign up on the sign-up page with any email while `APP_ENV` is `local`.
+The demo accounts from step 4 are another option.
 To skip the email step, you can also create a verified user in phpMyAdmin:
 
 1. Make a password hash (use your own password):
@@ -139,6 +163,11 @@ profile with a photo for both, and at least 3 YES swipes on the same movies.
 Use two browsers (or one normal and one private window). The minimum number of
 shared movies is in the `settings` table (`min_shared_movies`).
 
+## Login
+
+The login lasts 14 days on the same device, so people stay logged in when they
+close the installed app. Use "Log out" on a shared computer.
+
 ## Install the app (PWA)
 
 - **Android (Chrome):** open the site, menu, "Install app" (or "Add to Home screen").
@@ -146,12 +175,17 @@ shared movies is in the `settings` table (`min_shared_movies`).
 - **Computer (Chrome or Edge):** click the install icon in the address bar.
 
 The app can be installed only on `https://` sites (or `localhost`). The service
-worker (`public_html/sw.js`) saves CSS, JS and icons so the app opens fast. It
-never saves the API, profile photos or PHP pages.
+worker (`public_html/sw.js`) works like this:
 
-While you develop, the browser may show an old CSS or JS file for one reload.
-In Chrome, open DevTools, Application, Service Workers, and tick **Update on
-reload**. Ctrl+Shift+R also loads everything new.
+- Pages, CSS and JS: it asks the internet first, so a new deploy shows right
+  away. The saved copy is used only when there is no internet.
+- Icons and the manifest: it shows the saved file and updates it in the background.
+- It never saves the API, profile photos or PHP pages.
+
+If you ever see an old file while you develop, open Chrome DevTools, Application,
+Service Workers, and tick **Update on reload**. Ctrl+Shift+R also loads everything new.
+If you change `sw.js` in a way that must throw away the saved files, change the
+number in `CACHE_NAME`.
 
 ## Put it on the server
 
@@ -176,27 +210,9 @@ reload**. Ctrl+Shift+R also loads everything new.
 | The swipe screen has no movies | Run step 4 (sample movies or import). |
 | No matches appear | Same community, complete profiles with photo, 3 shared YES swipes, preferences that fit both ways. |
 | Photo upload fails | The `uploads/photos` folder must exist and be writable. |
+| App icons do not load on your computer | They must be in `public_html/pwa-icons/` (not `icons`, see the note above). |
 | Old JavaScript after a change | Ctrl+Shift+R, or "Update on reload" in DevTools. |
 
 ## Documentation
 
-The API contract (every URL, request and answer) is in the `docs` folder.
-
-
-
-
-## Gabriel's Favorite Quote
-> "I will go and do the things which the Lord hath commanded, for I know that the Lord giveth no commandments unto the children of men, save he shall prepare a way for them that they may accomplish the thing which he commandeth them."
-
--1 Nephi 3:7
-
-
-## Abiodun's Favorite Quote
-> "Commit to the LORDwhatever you do , and he will establish your plans"
-
--Proverbs 16:3
-
-## Juvenson's Favorite Quote
-> “For I know the plans I have for you,” declares the Lord, “plans to prosper you and not to harm you, plans to give you hope and a future.” 
-
--Jeremiah 29:11
+The API contract (every URL, request and answer) is in `docs/API-Contract.md`.
