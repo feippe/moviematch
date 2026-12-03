@@ -178,6 +178,10 @@ async function submitSwipe(decision) {
 
         console.error("Swipe error:", error);
 
+        // Restore the card when saving fails so the user can retry.
+        isDragging = false;
+        resetCardPosition();
+
         statusMessage.textContent =
             error.message || "Unable to save your swipe. Please try again.";
 

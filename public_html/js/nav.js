@@ -1,3 +1,4 @@
+
 // MovieMatch shared menu: a header on top and a tab bar at the bottom.
 
 (function () {
@@ -36,14 +37,14 @@
 
         header.innerHTML =
             '<div class="app-header-inner">' +
-                '<a class="app-logo" href="app.html">' +
-                    '<img src="/pwa-icons/icon-192.png" width="34" height="34" alt="">' +
-                    '<span>MovieMatch</span>' +
-                '</a>' +
-                '<div class="app-header-actions">' +
-                    '<a class="app-admin-link" href="admin.html" hidden>Admin</a>' +
-                    '<a class="app-logout" href="#">Log out</a>' +
-                '</div>' +
+            '<a class="app-logo" href="app.html">' +
+            '<img src="/pwa-icons/icon-192.png" width="34" height="34" alt="">' +
+            '<span>MovieMatch</span>' +
+            '</a>' +
+            '<div class="app-header-actions">' +
+            '<a class="app-admin-link" href="admin.html" hidden>Admin</a>' +
+            '<a class="app-logout" href="#">Log out</a>' +
+            '</div>' +
             '</div>';
 
         header.querySelector(".app-logout").addEventListener("click", async function (event) {
@@ -72,9 +73,11 @@
             const current = item.pages.indexOf(currentPage) !== -1;
 
             links +=
-                '<a class="app-tab" href="' + item.href + '"' + (current ? ' aria-current="page"' : "") + ">" +
-                    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + item.icon + "</svg>" +
-                    "<span>" + item.label + "</span>" +
+                '<a class="app-tab" href="' + item.href + '"' +
+                (current ? ' aria-current="page"' : "") + ">" +
+                '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+                item.icon + "</svg>" +
+                "<span>" + item.label + "</span>" +
                 "</a>";
         });
 
@@ -83,7 +86,7 @@
         return nav;
     }
 
-    // the Admin link is only for admins
+    // Show Admin link only to administrators.
     async function showAdminLink(header) {
         try {
             const response = await fetch("/api/me.php");
@@ -98,14 +101,30 @@
                 header.querySelector(".app-admin-link").hidden = false;
             }
         } catch (error) {
-            // the menu works without the Admin link
+            console.error("Unable to check admin status:", error);
         }
+    }
+
+    // Required TMDB attribution.
+    function buildTmdbAttribution() {
+        const footer = document.createElement("footer");
+        footer.className = "tmdb-attribution";
+        footer.setAttribute("aria-label", "Movie data attribution");
+
+        footer.innerHTML =
+            '<a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" aria-label="The Movie Database (TMDB)">' +
+            '<img src="https://www.themoviedb.org/assets/2/v4/logos/stacked-green.svg" alt="The Movie Database (TMDB) logo" loading="lazy">' +
+            '</a>' +
+            '<p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>';
+
+        return footer;
     }
 
     const header = buildHeader();
 
     document.body.classList.add("has-app-nav");
     document.body.prepend(header);
+    document.body.append(buildTmdbAttribution());
     document.body.append(buildTabBar());
 
     showAdminLink(header);

@@ -124,3 +124,31 @@ body.has-app-nav {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
+
+/* Required TMDB attribution */
+
+.tmdb-attribution {
+    max-width: 550px;
+    margin: 28px auto 24px;
+    padding: 20px 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.tmdb-attribution a {
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+.tmdb-attribution img {
+    display: block;
+    width: 90px;
+    max-width: 100%;
+    height: auto;
+}
+
+.tmdb-attribution p {
+    margin: 0;
+}
