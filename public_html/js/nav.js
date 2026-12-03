@@ -113,7 +113,7 @@
 
         footer.innerHTML =
             '<a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" aria-label="The Movie Database (TMDB)">' +
-            '<img src="https://www.themoviedb.org/assets/2/v4/logos/stacked-green.svg" alt="The Movie Database (TMDB) logo" loading="lazy">' +
+            '<img src="/images/tmdblogo.svg" alt="TMDB logo" class="tmdb-logo" >' +
             '</a>' +
             '<p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>';
 
