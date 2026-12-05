@@ -1,9 +1,13 @@
 /* MovieMatch shared menu (header on top, tab bar at the bottom) */
 
 body.has-app-nav {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     position: relative;
-    padding-top: 76px;
-    padding-bottom: 92px;
+    min-height: 100vh;
+    padding: 76px 20px 110px;
 }
 
 /* Header */
@@ -129,13 +133,12 @@ body.has-app-nav {
 /* Required TMDB attribution */
 
 .tmdb-attribution {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 92px;
+    position: static;
+    width: 100%;
     max-width: 550px;
-    margin: 0 auto;
+    margin: 24px auto 16px;
     padding: 0 16px;
+    box-sizing: border-box;
     text-align: center;
     color: var(--muted);
     font-size: 11px;
