@@ -1,6 +1,7 @@
 /* MovieMatch shared menu (header on top, tab bar at the bottom) */
 
 body.has-app-nav {
+    position: relative;
     padding-top: 76px;
     padding-bottom: 92px;
 }
@@ -125,28 +126,34 @@ body.has-app-nav {
     outline-offset: 3px;
 }
 
-/* Required TMDB attribution */
+//* Required TMDB attribution */
 
 .tmdb-attribution {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 92px;
     max-width: 550px;
-    margin: 28px auto 24px;
-    padding: 20px 16px;
+    margin: 0 auto;
+    padding: 0 16px;
     text-align: center;
     color: var(--muted);
-    font-size: 12px;
-    line-height: 1.5;
+    font-size: 11px;
+    line-height: 1.4;
+    opacity: 0.7;
 }
 
 .tmdb-attribution a {
     display: inline-block;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
 }
 
 .tmdb-attribution img {
     display: block;
-    width: 90px;
+    width: 48px;
     max-width: 100%;
     height: auto;
+    margin: 0 auto;
 }
 
 .tmdb-attribution p {
